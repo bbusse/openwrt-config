@@ -24,5 +24,7 @@ else
     grep -q '/www-provision' /etc/lighttpd/lighttpd.conf 2>/dev/null || /etc/init.d/lighttpd disable
 fi
 sed -i 's#/usr/sbin/provision-pull#/usr/sbin/provisioner fetch-profiles#' /etc/crontabs/root 2>/dev/null
+grep -q 'fetch-profiles -requested' /etc/crontabs/root 2>/dev/null ||
+    echo '* * * * * /usr/sbin/provisioner fetch-profiles -requested' >>/etc/crontabs/root
 /etc/init.d/fetch-profiles enable
 exit 0

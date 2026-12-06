@@ -1,1 +1,2 @@
+* * * * * /usr/sbin/provisioner fetch-profiles -requested
 */15 * * * * /usr/sbin/provisioner fetch-profiles
